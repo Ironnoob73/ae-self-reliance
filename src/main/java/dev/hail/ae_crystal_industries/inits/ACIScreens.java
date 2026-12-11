@@ -1,6 +1,7 @@
 package dev.hail.ae_crystal_industries.inits;
 
 import appeng.init.client.InitScreens;
+import dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber.BlastingSimulationChamberScreen;
 import dev.hail.ae_crystal_industries.blocks.energy_interface.EnergyInterfaceScreen;
 import dev.hail.ae_crystal_industries.blocks.sunlight_resonance_generator.SunlightResonanceGeneratorScreen;
 import dev.hail.ae_crystal_industries.gui.SetValueScreen;
@@ -10,6 +11,10 @@ public class ACIScreens
 {
     public static void initScreens(RegisterMenuScreensEvent event) {
         // The style path is resolved by AE2's StyleManager against "assets/ae2/screens/".
+        InitScreens.register(event,
+                ACIMenus.BLASTING_SIMULATION_CHAMBER_MENU,
+                BlastingSimulationChamberScreen::new,
+                "/screens/aci_blasting_simulation_chamber.json");
         InitScreens.register(event,
                 ACIMenus.SUNLIGHT_RESONANCE_GENERATOR_MENU,
                 SunlightResonanceGeneratorScreen::new,

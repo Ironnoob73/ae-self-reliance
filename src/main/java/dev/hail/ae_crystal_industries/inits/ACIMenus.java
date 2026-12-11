@@ -2,6 +2,8 @@ package dev.hail.ae_crystal_industries.inits;
 
 import appeng.menu.implementations.MenuTypeBuilder;
 import dev.hail.ae_crystal_industries.AeCrystalIndustriesMod;
+import dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber.BlastingSimulationChamberBlockEntity;
+import dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber.BlastingSimulationChamberMenu;
 import dev.hail.ae_crystal_industries.blocks.energy_interface.EnergyInterfaceMenu;
 import dev.hail.ae_crystal_industries.blocks.sunlight_resonance_generator.SunlightResonanceGeneratorBlockEntity;
 import dev.hail.ae_crystal_industries.blocks.sunlight_resonance_generator.SunlightResonanceGeneratorMenu;
@@ -11,6 +13,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 
 public final class ACIMenus {
+
+    public static final MenuType<BlastingSimulationChamberMenu> BLASTING_SIMULATION_CHAMBER_MENU = MenuTypeBuilder
+            .create(BlastingSimulationChamberMenu::new, BlastingSimulationChamberBlockEntity.class)
+            .build(id("blasting_simulation_chamber"));
 
     public static final MenuType<SunlightResonanceGeneratorMenu> SUNLIGHT_RESONANCE_GENERATOR_MENU = MenuTypeBuilder
             .create(SunlightResonanceGeneratorMenu::new, SunlightResonanceGeneratorBlockEntity.class)

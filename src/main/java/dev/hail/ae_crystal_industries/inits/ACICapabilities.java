@@ -20,6 +20,11 @@ public final class ACICapabilities {
         event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,
                 ACIBlockEntities.BLASTING_SIMULATION_CHAMBER.get(),
                 (blockEntity, side) -> blockEntity);
+        // AE2 only registers the item handler capability for its own block entities. Addons have
+        // to expose their inventories themselves.
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+                ACIBlockEntities.BLASTING_SIMULATION_CHAMBER.get(),
+                (blockEntity, side) -> blockEntity.getExposedItemHandler(side));
         event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,
                 ACIBlockEntities.SUNLIGHT_RESONANCE_GENERATOR.get(),
                 (blockEntity, side) -> blockEntity);

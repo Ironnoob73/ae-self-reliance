@@ -25,6 +25,17 @@
   "gui.ae_crystal_industries.set_rate": "设置为 %s",
   "gui.ae_crystal_industries.set_value": "设置数值",
 
+  "gui.ae_crystal_industries.blasting_simulation_chamber.input": "输入",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.output": "输出",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.gunpowder": "火药：%s / %s",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.tooltip.gunpowder": "每次爆炸处理消耗 1 单位火药和 100 AE。将 TNT（+5）或迷你 TNT（+1）放入输入栏以补充火药缓存。",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.tooltip.fluid": "在升级槽中放入水桶（或模糊卡）即可处理非爆炸的流体世界交互配方。",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.status.idle": "空闲",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.status.processed": "处理中",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.status.output_blocked": "输出已满",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.status.no_gunpowder": "缺少火药",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.status.no_power": "缺少能量",
+
   "achievement.ae_crystal_industries.root": "水晶工业",
   "achievement.ae_crystal_industries.root.desc": "也许还是需要其他工业模组？",
   "achievement.ae_crystal_industries.tactical_pancake": "美味煎饼",
