@@ -21,7 +21,6 @@ import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.UpgradeInventories;
 import appeng.api.util.AECableType;
 import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
-import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.settings.TickRates;
 import appeng.recipes.transform.TransformCircumstance;
@@ -32,6 +31,7 @@ import appeng.util.inv.CombinedInternalInventory;
 import appeng.util.inv.FilteredInternalInventory;
 import appeng.util.inv.filter.IAEItemFilter;
 import dev.hail.ae_crystal_industries.inits.ACIBlocks;
+import dev.hail.ae_crystal_industries.inits.ACIDataMaps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -40,7 +40,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
@@ -54,11 +53,12 @@ import net.neoforged.neoforge.items.IItemHandler;
  * explosion.
  * <p>
  * Explosion recipes are always available. A recipe consumes one unit from the internal gunpowder
- * cache and 100 AE, completes instantly and then enforces a short cooldown. TNT and AE2's Tiny TNT
- * are consumed from the input slots to refill the cache. Non-explosion (fluid) recipes are enabled
- * by inserting the matching fluid bucket (currently water for AE2's built-in recipes) or a fuzzy
- * card into the upgrade slots. Those recipes neither consume gunpowder nor destroy the remaining
- * input items.
+ * cache and 100 AE, completes instantly and then enforces a short cooldown. Fuel items (by default
+ * TNT and AE2's Tiny TNT) are consumed from the input slots to refill the cache; how many charges an
+ * item adds is defined by the {@code ae_crystal_industries:blasting_fuel} data map, so data packs can
+ * add or change fuel items. Non-explosion (fluid) recipes are enabled by inserting the matching fluid
+ * bucket (currently water for AE2's built-in recipes) or a fuzzy card into the upgrade slots. Those
+ * recipes neither consume gunpowder nor destroy the remaining input items.
  */
 public class BlastingSimulationChamberBlockEntity extends AENetworkedPoweredBlockEntity
         implements IGridTickable, IUpgradeableObject {
@@ -77,14 +77,6 @@ public class BlastingSimulationChamberBlockEntity extends AENetworkedPoweredBloc
     public static final int COOLDOWN_REDUCTION_PER_SPEED_CARD = 10;
     public static final int MIN_COOLDOWN = 10;
     public static final int MAX_SPEED_CARDS = 4;
-
-    /**
-     * By Deepseek V4.1 Flash 1017
-     * Number of processing operations supplied by one TNT / Tiny TNT item. The two items have
-     * different explosion strengths, so they intentionally add different amounts to the cache.
-     */
-    public static final int GUNPOWDER_PER_TNT = 5;
-    public static final int GUNPOWDER_PER_TINY_TNT = 1;
 
     private static final double POWER_EPSILON = 0.01;
 
@@ -137,14 +129,17 @@ public class BlastingSimulationChamberBlockEntity extends AENetworkedPoweredBloc
         });
     }
 
+    /**
+     * @return how many charges the given stack adds to the gunpowder cache, or {@code 0} if the item
+     *         is not a fuel according to the {@code ae_crystal_industries:blasting_fuel} data map.
+     */
     public static int getFuelValue(ItemStack stack) {
-        if (stack.is(Items.TNT)) {
-            return GUNPOWDER_PER_TNT;
+        if (stack.isEmpty()) {
+            return 0;
         }
-        if (stack.is(AEBlocks.TINY_TNT.asItem())) {
-            return GUNPOWDER_PER_TINY_TNT;
-        }
-        return 0;
+
+        Integer value = stack.getItem().builtInRegistryHolder().getData(ACIDataMaps.BLASTING_FUEL);
+        return value != null ? Math.max(0, value) : 0;
     }
 
     public static boolean isFuel(ItemStack stack) {

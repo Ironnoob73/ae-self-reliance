@@ -44,6 +44,7 @@ public class AeCrystalIndustriesMod {
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(ACIDataMaps::register);
 
         // Register AE2 capabilities for this mod's block entities / parts (grid node host, FE output, ...).
         modEventBus.addListener(ACICapabilities::register);

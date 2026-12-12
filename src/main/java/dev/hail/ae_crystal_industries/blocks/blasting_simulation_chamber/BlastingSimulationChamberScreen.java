@@ -4,7 +4,9 @@ import appeng.client.gui.implementations.UpgradeableScreen;
 import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.menu.interfaces.IProgressProvider;
+import appeng.recipes.AERecipeTypes;
 import dev.hail.ae_crystal_industries.gui.IFormattedTextScreen;
+import dev.hail.ae_crystal_industries.integration.ACIShwoRecipes;
 import io.github.lounode.ae2cs.client.gui.widgets.AdvancedProgressBar;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Tooltip;
@@ -30,7 +32,8 @@ public class BlastingSimulationChamberScreen extends UpgradeableScreen<BlastingS
                 return BlastingSimulationChamberScreen.this.getMenu().maxCooldown;
             }
         }, style.getImage("cooldown"), AdvancedProgressBar.FillMode.BOTTOM_TO_TOP, Component.translatable("gui.ae_crystal_industries.blasting_simulation_chamber.cooldown"));
-        //this.cooldown.onClick(() -> RecipeViewerNavigation.show(MachineCategory.ENTROPY_REACTION));
+        // Clicking the cooldown opens the world-interaction recipe page of the installed recipe viewer.
+        this.cooldown.onClick(() -> ACIShwoRecipes.show(AERecipeTypes.TRANSFORM));
         this.widgets.add("cooldown", cooldown);
 
         AdvancedProgressBar gunpowderCache = new AdvancedProgressBar(new IProgressProvider() {

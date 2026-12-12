@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": {
+    "minecraft:tnt": 10,
+    "ae2:tiny_tnt": 4
+  }
+}
