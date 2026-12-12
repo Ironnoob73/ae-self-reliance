@@ -319,13 +319,6 @@ public class BlastingSimulationChamberBlockEntity extends AENetworkedPoweredBloc
 
         BlastingRecipes recipes = BlastingRecipes.get(this.level);
 
-        for (RecipeHolder<TransformRecipe> holder : recipes.explosionRecipes()) {
-            Status result = tryRecipe(node, holder.value(), recipes, true);
-            if (result != null) {
-                return result;
-            }
-        }
-
         for (RecipeHolder<TransformRecipe> holder : recipes.fluidRecipes()) {
             TransformRecipe recipe = holder.value();
             if (!isFluidProcessingEnabled(recipe.getCircumstance())) {
@@ -333,6 +326,13 @@ public class BlastingSimulationChamberBlockEntity extends AENetworkedPoweredBloc
             }
 
             Status result = tryRecipe(node, recipe, recipes, false);
+            if (result != null) {
+                return result;
+            }
+        }
+
+        for (RecipeHolder<TransformRecipe> holder : recipes.explosionRecipes()) {
+            Status result = tryRecipe(node, holder.value(), recipes, true);
             if (result != null) {
                 return result;
             }
