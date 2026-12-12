@@ -32,6 +32,8 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = project.neo_version
 
+    accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
+
     parchment {
         mappingsVersion = project.parchment_mappings_version
         minecraftVersion = project.parchment_minecraft_version
@@ -82,16 +84,18 @@ configurations {
 }
 
 dependencies {
-    implementation "curse.maven:jei-238222:5846880"
-    implementation "curse.maven:jade-324717:6291517"
+    implementation "curse.maven:jei-238222:9882346"
+    implementation "curse.maven:jade-324717:8591319"
+    compileOnly "curse.maven:emi-580555:8081408"
 
-    implementation "org.appliedenergistics:appliedenergistics2:19.2.17"
-    implementation "curse.maven:guideme-1173950:6331224"
+    implementation "org.appliedenergistics:appliedenergistics2:19.2.20"
+    implementation "curse.maven:guideme-1173950:9366366"
     implementation "curse.maven:ae2-jei-integration-1074338:7727898"
-    implementation "curse.maven:ae2-crystal-science-1435174:8498888"
+    implementation "curse.maven:ae2-crystal-science-1435174:9682451"
     implementation "curse.maven:applied-energistics-2-wireless-terminals-459929:8450398"
 
     runtimeOnly "curse.maven:appleskin-248787:7854442"
+    runtimeOnly "curse.maven:mezzconfig-1689768:10160440"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

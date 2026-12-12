@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEItems;
 import dev.hail.ae_crystal_industries.inits.*;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -58,5 +59,9 @@ public class AeCrystalIndustriesMod {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+    }
+
+    public static ResourceLocation resourceLocation(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 }

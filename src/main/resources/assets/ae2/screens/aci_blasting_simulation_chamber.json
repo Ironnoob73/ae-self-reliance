@@ -5,19 +5,19 @@
     "common/player_inventory.json",
     "common/toolbox.json"
   ],
-  "generatedBackground": {
-    "width": 176,
-    "height": 220
+  "background": {
+    "texture": "guis/ae_crystal_industries/blasting_simulation_chamber.png",
+    "srcRect": [0, 0, 176, 178]
   },
   "slots": {
     "ae_crystal_industries.blasting_input": {
-      "left": 8,
-      "top": 30,
+      "left": 16,
+      "top": 22,
       "grid": "BREAK_AFTER_3COLS"
     },
     "ae_crystal_industries.blasting_output": {
-      "left": 106,
-      "top": 30,
+      "left": 108,
+      "top": 22,
       "grid": "BREAK_AFTER_3COLS"
     }
   },
@@ -30,40 +30,30 @@
         "left": 8,
         "top": 6
       }
-    },
-    "input_label": {
-      "text": {
-        "translate": "gui.ae_crystal_industries.blasting_simulation_chamber.input"
-      },
-      "position": {
-        "left": 8,
-        "top": 20
-      }
-    },
-    "output_label": {
-      "text": {
-        "translate": "gui.ae_crystal_industries.blasting_simulation_chamber.output"
-      },
-      "position": {
-        "left": 106,
-        "top": 20
-      }
     }
   },
-  "tooltips": {
-    "gunpowder": {
-      "tooltip": [
-        {
-          "translate": "gui.ae_crystal_industries.blasting_simulation_chamber.tooltip.gunpowder"
-        },
-        {
-          "translate": "gui.ae_crystal_industries.blasting_simulation_chamber.tooltip.fluid"
-        }
-      ],
-      "left": 8,
-      "top": 88,
-      "width": 160,
-      "height": 24
+  "images": {
+    "cooldown": {
+      "texture": "guis/ae_crystal_industries/blasting_simulation_chamber.png",
+      "srcRect": [176, 0, 32, 33]
+    },
+    "error": {
+      "texture": "guis/ae_crystal_industries/blasting_simulation_chamber.png",
+      "srcRect": [208, 0, 18, 19]
+    },
+    "gunpowderCache": {
+      "texture": "guis/ae_crystal_industries/blasting_simulation_chamber.png",
+      "srcRect": [176, 33, 6, 18]
+    }
+  },
+  "widgets": {
+    "cooldown": {
+      "left": 72,
+      "top": 22
+    },
+    "gunpowderCache": {
+      "left": 85,
+      "top": 57
     }
   }
 }

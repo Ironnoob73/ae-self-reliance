@@ -1,72 +1,58 @@
 package dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber;
 
-import appeng.client.gui.Icon;
 import appeng.client.gui.implementations.UpgradeableScreen;
+import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.menu.SlotSemantics;
+import appeng.menu.interfaces.IProgressProvider;
 import dev.hail.ae_crystal_industries.gui.IFormattedTextScreen;
+import io.github.lounode.ae2cs.client.gui.widgets.AdvancedProgressBar;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.Slot;
 
 // By Deepseek V4.1 Flash 1017
 public class BlastingSimulationChamberScreen extends UpgradeableScreen<BlastingSimulationChamberMenu>
         implements IFormattedTextScreen {
+    private final AdvancedProgressBar cooldown;
+    private final Blitter error = style.getImage("error");
 
     public BlastingSimulationChamberScreen(BlastingSimulationChamberMenu menu, Inventory playerInventory,
             Component title, ScreenStyle style) {
         super(menu, playerInventory, title, style);
-    }
 
-    @Override
-    public void drawBG(GuiGraphics guiGraphics, int offsetX, int offsetY, int mouseX, int mouseY,
-            float partialTicks) {
-        super.drawBG(guiGraphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
-
-        // The generated AE2 background does not contain slot bevels. Draw them for every slot that
-        // is not part of the upgrade panel (that panel draws its own background).
-        for (Slot slot : this.menu.slots) {
-            var semantic = this.menu.getSlotSemantic(slot);
-            if (semantic == SlotSemantics.UPGRADE || semantic == SlotSemantics.TOOLBOX) {
-                continue;
+        cooldown = new AdvancedProgressBar(new IProgressProvider() {
+            public int getCurrentProgress() {
+                return BlastingSimulationChamberScreen.this.getMenu().cooldown;
             }
-            Icon.SLOT_BACKGROUND.getBlitter()
-                    .dest(offsetX + slot.x - 1, offsetY + slot.y - 1)
-                    .blit(guiGraphics);
-        }
+
+            public int getMaxProgress() {
+                return BlastingSimulationChamberScreen.this.getMenu().maxCooldown;
+            }
+        }, style.getImage("cooldown"), AdvancedProgressBar.FillMode.BOTTOM_TO_TOP, Component.translatable("gui.ae_crystal_industries.blasting_simulation_chamber.cooldown"));
+        //this.cooldown.onClick(() -> RecipeViewerNavigation.show(MachineCategory.ENTROPY_REACTION));
+        this.widgets.add("cooldown", cooldown);
+
+        AdvancedProgressBar gunpowderCache = new AdvancedProgressBar(new IProgressProvider() {
+            public int getCurrentProgress() {
+                return (BlastingSimulationChamberScreen.this.getMenu()).gunpowder;
+            }
+
+            public int getMaxProgress() {
+                return (BlastingSimulationChamberScreen.this.getMenu()).maxGunpowder;
+            }
+        }, style.getImage("gunpowderCache"), AdvancedProgressBar.FillMode.BOTTOM_TO_TOP, Component.translatable("gui.ae_crystal_industries.blasting_simulation_chamber.gunpowder"));
+        this.widgets.add("gunpowderCache", gunpowderCache);
     }
+
 
     @Override
     public void drawFG(GuiGraphics guiGraphics, int offsetX, int offsetY, int mouseX, int mouseY) {
+
         super.drawFG(guiGraphics, offsetX, offsetY, mouseX, mouseY);
-
-        guiGraphics.drawString(font,
-                Component.translatable("gui.ae_crystal_industries.blasting_simulation_chamber.gunpowder",
-                        IFormattedTextScreen.format(menu.gunpowder),
-                        IFormattedTextScreen.format(menu.maxGunpowder)),
-                8, 92, plainTextColor, false);
-
         BlastingSimulationChamberBlockEntity.Status status = menu.getStatus();
-        guiGraphics.drawString(font, getStatusText(status), 8, 104,
-                isError(status) ? errorTextColor : plainTextColor, false);
-
-        // Cooldown bar. It shows how many ticks are left before the next operation can start.
-        int barX = 8;
-        int barY = 116;
-        int barWidth = 160;
-        int barHeight = 4;
-        guiGraphics.fill(barX, barY, barX + barWidth, barY + barHeight, 0xFF1E1E1E);
-        if (menu.maxCooldown > 0 && menu.cooldown > 0) {
-            int filled = (int) Math.round((double) menu.cooldown / menu.maxCooldown * (barWidth - 2));
-            filled = Math.clamp(filled, 0, barWidth - 2);
-            if (filled > 0) {
-                guiGraphics.fill(barX + 1, barY + 1, barX + 1 + filled, barY + barHeight - 1, 0xFF3A8ED8);
-            }
-        }
-
-        // The input grid is on the left and the output grid on the right.
-        guiGraphics.drawString(font, "->", 82, 52, plainTextColor, false);
+        cooldown.setTooltip(Tooltip.create(getStatusText(status)));
+        error.copy().src(208, 0, 18, 19 * (isError(status) ? 1 : 0)).dest(79, 29).blit(guiGraphics);
     }
 
     private static boolean isError(BlastingSimulationChamberBlockEntity.Status status) {

@@ -25,11 +25,8 @@
   "gui.ae_crystal_industries.set_rate": "Set to %s",
   "gui.ae_crystal_industries.set_value": "Set Value",
 
-  "gui.ae_crystal_industries.blasting_simulation_chamber.input": "Inputs",
-  "gui.ae_crystal_industries.blasting_simulation_chamber.output": "Outputs",
-  "gui.ae_crystal_industries.blasting_simulation_chamber.gunpowder": "Gunpowder: %s / %s",
-  "gui.ae_crystal_industries.blasting_simulation_chamber.tooltip.gunpowder": "Each explosion consumes 1 gunpowder and 100 AE. Insert TNT (+5) or Tiny TNT (+1) into the input slots to refill the cache.",
-  "gui.ae_crystal_industries.blasting_simulation_chamber.tooltip.fluid": "Insert a water bucket (or a fuzzy card) into an upgrade slot to enable non-explosion fluid recipes.",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.cooldown": "Cooldown:",
+  "gui.ae_crystal_industries.blasting_simulation_chamber.gunpowder": "Gunpowder:",
   "gui.ae_crystal_industries.blasting_simulation_chamber.status.idle": "Idle",
   "gui.ae_crystal_industries.blasting_simulation_chamber.status.processed": "Processing",
   "gui.ae_crystal_industries.blasting_simulation_chamber.status.output_blocked": "Output blocked",
