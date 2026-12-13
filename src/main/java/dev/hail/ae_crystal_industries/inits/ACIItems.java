@@ -26,32 +26,41 @@ public final class ACIItems {
                     .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 36000, 1), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 36000, 1), 1.0F).build())));
 
-    public static final DeferredItem<MaterialItem> AMETHYST_FIBER = ITEMS.register("amethyst_fiber",
-            () -> new MaterialItem(new Item.Properties()));
+    public static final DeferredItem<MaterialItem> AMETHYST_FIBER = simpleMaterialItem("amethyst_fiber");
 
-    public static final DeferredItem<MaterialItem> INTEGRATED_PROCESSOR_PRESS = ITEMS.register("integrated_processor_press",
-            () -> new MaterialItem(new Item.Properties()));
+    public static final DeferredItem<MaterialItem> INTEGRATED_PROCESSOR_PRESS = simpleMaterialItem("integrated_processor_press");
 
-    public static final DeferredItem<MaterialItem> INDUSTRY_PROCESSOR_PRESS = ITEMS.register("industry_processor_press",
-            () -> new MaterialItem(new Item.Properties()));
+    public static final DeferredItem<MaterialItem> INDUSTRY_PROCESSOR_PRESS = simpleMaterialItem("industry_processor_press");
 
-    public static final DeferredItem<MaterialItem> PRINTED_INTEGRATED_PROCESSOR = ITEMS.register("printed_integrated_processor",
-            () -> new MaterialItem(new Item.Properties()));
+    public static final DeferredItem<MaterialItem> PRINTED_INTEGRATED_PROCESSOR = simpleMaterialItem("printed_integrated_processor");
 
-    public static final DeferredItem<MaterialItem> PRINTED_INDUSTRY_PROCESSOR = ITEMS.register("printed_industry_processor",
-            () -> new MaterialItem(new Item.Properties()));
+    public static final DeferredItem<MaterialItem> PRINTED_INDUSTRY_PROCESSOR = simpleMaterialItem("printed_industry_processor");
 
-    public static final DeferredItem<MaterialItem> INTEGRATED_PROCESSOR = ITEMS.register("integrated_processor",
-            () -> new MaterialItem(new Item.Properties()));
+    public static final DeferredItem<MaterialItem> INTEGRATED_PROCESSOR = simpleMaterialItem("integrated_processor");
 
-    public static final DeferredItem<MaterialItem> INDUSTRY_PROCESSOR = ITEMS.register("industry_processor",
-            () -> new MaterialItem(new Item.Properties()));
+    public static final DeferredItem<MaterialItem> INDUSTRY_PROCESSOR = simpleMaterialItem("industry_processor");
+
+    public static final DeferredItem<MaterialItem> INGREDIENT_CARD = simpleMaterialItem("ingredient_card");
+
+    public static final DeferredItem<MaterialItem> PHYSICAL_CELL_COMPONENT_1K = simpleMaterialItem("physical_cell_component_1k");
+
+    public static final DeferredItem<MaterialItem> PHYSICAL_CELL_COMPONENT_4K = simpleMaterialItem("physical_cell_component_4k");
+
+    public static final DeferredItem<MaterialItem> PHYSICAL_CELL_COMPONENT_16K = simpleMaterialItem("physical_cell_component_16k");
+
+    public static final DeferredItem<MaterialItem> PHYSICAL_CELL_COMPONENT_64K = simpleMaterialItem("physical_cell_component_64k");
+
+    public static final DeferredItem<MaterialItem> PHYSICAL_CELL_COMPONENT_256K = simpleMaterialItem("physical_cell_component_256k");
 
     public static final DeferredItem<PartItem<EnergyInterfacePart>> ENERGY_INTERFACE_PART = ITEMS.register(
             "energy_interface_part",
             () -> new PartItem<>(new Item.Properties(), EnergyInterfacePart.class, EnergyInterfacePart::new));
 
     private ACIItems() {
+    }
+
+    private static DeferredItem<MaterialItem> simpleMaterialItem(String id){
+        return ITEMS.register(id,() ->  new MaterialItem(new Item.Properties()));
     }
 
     /**

@@ -6,7 +6,7 @@
       "item": "ae_crystal_industries:container_unit"
     },
     {
-      "item": "ae2:cell_component_256k"
+      "item": "ae_crystal_industries:physical_cell_component_256k"
     }
   ],
   "result": {

@@ -25,6 +25,12 @@ public final class ACICreativeTab {
                         output.accept(ACIItems.PRINTED_INDUSTRY_PROCESSOR.get());
                         output.accept(ACIItems.INTEGRATED_PROCESSOR.get());
                         output.accept(ACIItems.INDUSTRY_PROCESSOR.get());
+                        output.accept(ACIItems.INGREDIENT_CARD.get());
+                        output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_1K.get());
+                        output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_4K.get());
+                        output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_16K.get());
+                        output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_64K.get());
+                        output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_256K.get());
                         output.accept(ACIBlocks.INTACT_BUDDING_QUARTZ.get());
                         output.accept(ACIBlocks.BLASTING_SIMULATION_CHAMBER.get());
                         output.accept(ACIBlocks.SUNLIGHT_RESONANCE_GENERATOR.get());

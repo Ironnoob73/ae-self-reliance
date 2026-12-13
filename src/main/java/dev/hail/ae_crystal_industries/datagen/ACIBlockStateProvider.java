@@ -20,6 +20,8 @@ public class ACIBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        simpleBlockWithItem(ACIBlocks.INTACT_BUDDING_QUARTZ.get(), cubeAll(ACIBlocks.INTACT_BUDDING_QUARTZ.get()));
+
         containerBlock(ACIBlocks.CONTAINER_UNIT.get(), "unit");
         containerBlock(ACIBlocks.CONTAINER_STORAGE_1K.get(), "storage_1k");
         containerBlock(ACIBlocks.CONTAINER_STORAGE_4K.get(), "storage_4k");

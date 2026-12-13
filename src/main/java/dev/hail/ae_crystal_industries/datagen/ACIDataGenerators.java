@@ -26,6 +26,8 @@ public final class ACIDataGenerators {
 
         generator.addProvider(event.includeClient(),
                 new ACIBlockStateProvider(output, existingFileHelper));
+        generator.addProvider(event.includeClient(),
+                new ACIItemModelProvider(output, existingFileHelper));
         generator.addProvider(event.includeServer(),
                 new ACIRecipeProvider(output, registries));
         generator.addProvider(event.includeServer(),

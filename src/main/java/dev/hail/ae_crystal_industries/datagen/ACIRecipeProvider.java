@@ -1,5 +1,6 @@
 package dev.hail.ae_crystal_industries.datagen;
 
+import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import dev.hail.ae_crystal_industries.AeCrystalIndustriesMod;
@@ -44,19 +45,19 @@ public class ACIRecipeProvider extends RecipeProvider {
                 .save(recipeOutput, modLoc("network/container/container_unit"));
 
         storageRecipe(recipeOutput, "container_storage_1k", ACIBlocks.CONTAINER_STORAGE_1K.get(),
-                AEItems.CELL_COMPONENT_1K);
+                ACIItems.PHYSICAL_CELL_COMPONENT_1K);
         storageRecipe(recipeOutput, "container_storage_4k", ACIBlocks.CONTAINER_STORAGE_4K.get(),
-                AEItems.CELL_COMPONENT_4K);
+                ACIItems.PHYSICAL_CELL_COMPONENT_4K);
         storageRecipe(recipeOutput, "container_storage_16k", ACIBlocks.CONTAINER_STORAGE_16K.get(),
-                AEItems.CELL_COMPONENT_16K);
+                ACIItems.PHYSICAL_CELL_COMPONENT_16K);
         storageRecipe(recipeOutput, "container_storage_64k", ACIBlocks.CONTAINER_STORAGE_64K.get(),
-                AEItems.CELL_COMPONENT_64K);
+                ACIItems.PHYSICAL_CELL_COMPONENT_64K);
         storageRecipe(recipeOutput, "container_storage_256k", ACIBlocks.CONTAINER_STORAGE_256K.get(),
-                AEItems.CELL_COMPONENT_256K);
+                ACIItems.PHYSICAL_CELL_COMPONENT_256K);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ACIBlocks.CONTAINER_ACCESS.get())
                 .requires(ACIBlocks.CONTAINER_UNIT.get())
-                .requires(AEParts.STORAGE_MONITOR)
+                .requires(AEBlocks.CRYSTAL_RESONANCE_GENERATOR)
                 .unlockedBy("has_container_unit", has(ACIBlocks.CONTAINER_UNIT.get()))
                 .save(recipeOutput, modLoc("network/container/container_access"));
 
