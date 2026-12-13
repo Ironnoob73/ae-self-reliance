@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_logic_processor": {
+    "has_integrated_processor": {
       "conditions": {
         "items": [
           {
-            "items": "ae2:logic_processor"
+            "items": "ae_crystal_industries:integrated_processor"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_logic_processor"
+      "has_integrated_processor"
     ]
   ],
   "rewards": {

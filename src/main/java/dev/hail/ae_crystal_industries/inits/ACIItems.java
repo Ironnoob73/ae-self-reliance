@@ -6,6 +6,7 @@ import appeng.items.parts.PartItem;
 import appeng.items.parts.PartModelsHelper;
 import dev.hail.ae_crystal_industries.AeCrystalIndustriesMod;
 import dev.hail.ae_crystal_industries.blocks.energy_interface.EnergyInterfacePart;
+import dev.hail.ae_crystal_industries.items.TacticalPancakeItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -21,7 +22,7 @@ public final class ACIItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(AeCrystalIndustriesMod.MOD_ID);
 
     public static final DeferredItem<Item> TACTICAL_PANCAKE = ITEMS.register("tactical_pancake",
-            () -> new Item(new Item.Properties().food((new FoodProperties.Builder()).nutrition(9).saturationModifier(0.75F)
+            () -> new TacticalPancakeItem(new Item.Properties().food((new FoodProperties.Builder()).nutrition(9).saturationModifier(0.75F)
                     .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 36000, 1), 1.0F)
                     .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 36000, 1), 1.0F).build())));
 

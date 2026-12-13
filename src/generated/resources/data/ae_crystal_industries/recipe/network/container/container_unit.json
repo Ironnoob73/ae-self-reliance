@@ -6,13 +6,18 @@
       "tag": "c:ingots/iron"
     },
     "b": {
-      "item": "ae2:logic_processor"
+      "tag": "c:glass_blocks"
     },
-    "c": {
-      "item": "ae2:quartz_glass"
-    },
+    "c": [
+      {
+        "tag": "c:chests/wooden"
+      },
+      {
+        "tag": "c:barrels/wooden"
+      }
+    ],
     "d": {
-      "item": "ae2:calculation_processor"
+      "item": "ae_crystal_industries:integrated_processor"
     }
   },
   "pattern": [
@@ -21,7 +26,7 @@
     "aba"
   ],
   "result": {
-    "count": 1,
+    "count": 4,
     "id": "ae_crystal_industries:container_unit"
   }
 }
