@@ -4,6 +4,10 @@ import appeng.menu.implementations.MenuTypeBuilder;
 import dev.hail.ae_crystal_industries.AeCrystalIndustriesMod;
 import dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber.BlastingSimulationChamberBlockEntity;
 import dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber.BlastingSimulationChamberMenu;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerAccessMenu;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerAccessUnitBlockEntity;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerInterfaceBlockEntity;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerInterfaceMenu;
 import dev.hail.ae_crystal_industries.blocks.energy_interface.EnergyInterfaceMenu;
 import dev.hail.ae_crystal_industries.blocks.sunlight_resonance_generator.SunlightResonanceGeneratorBlockEntity;
 import dev.hail.ae_crystal_industries.blocks.sunlight_resonance_generator.SunlightResonanceGeneratorMenu;
@@ -35,6 +39,14 @@ public final class ACIMenus {
     public static final MenuType<SetValueMenu> SET_VALUE_MENU = MenuTypeBuilder
             .create(SetValueMenu::new, EnergyInterfaceHost.class)
             .build(id("set_value"));
+
+    public static final MenuType<ContainerAccessMenu> CONTAINER_ACCESS_MENU = MenuTypeBuilder
+            .create(ContainerAccessMenu::new, ContainerAccessUnitBlockEntity.class)
+            .build(id("container_access"));
+
+    public static final MenuType<ContainerInterfaceMenu> CONTAINER_INTERFACE_MENU = MenuTypeBuilder
+            .create(ContainerInterfaceMenu::new, ContainerInterfaceBlockEntity.class)
+            .build(id("container_interface"));
 
 
     private ACIMenus() {

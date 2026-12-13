@@ -81,6 +81,19 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+
+    // The data run does not need AE2 Crystal Science, and its own data generator currently fails without
+    // Mekanism installed. Exclude it so `runData` can generate this mod's data in a normal dev environment.
+    dataRuntimeClasspath {
+        canBeConsumed = false
+        canBeResolved = true
+        extendsFrom configurations.runtimeClasspath
+        exclude group: 'curse.maven', module: 'ae2-crystal-science-1435174'
+    }
+}
+
+tasks.named('runData').configure {
+    classpathProvider.setFrom(configurations.dataRuntimeClasspath, sourceSets.main.output)
 }
 
 dependencies {

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "ae_crystal_industries:block/container_interface"
+    },
+    "formed=true": {
+      "model": "ae2:block/container/interface_formed"
+    }
+  }
+}

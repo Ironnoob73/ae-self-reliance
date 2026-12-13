@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae_crystal_industries:container_unit"
+    },
+    {
+      "item": "ae2:storage_bus"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae_crystal_industries:container_interface"
+  }
+}

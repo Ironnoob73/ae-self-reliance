@@ -2,6 +2,8 @@ package dev.hail.ae_crystal_industries.inits;
 
 import appeng.init.client.InitScreens;
 import dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber.BlastingSimulationChamberScreen;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerAccessScreen;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerInterfaceScreen;
 import dev.hail.ae_crystal_industries.blocks.energy_interface.EnergyInterfaceScreen;
 import dev.hail.ae_crystal_industries.blocks.sunlight_resonance_generator.SunlightResonanceGeneratorScreen;
 import dev.hail.ae_crystal_industries.gui.SetValueScreen;
@@ -25,5 +27,15 @@ public class ACIScreens
                 "/screens/aci_energy_interface.json");
 
         InitScreens.register(event, ACIMenus.SET_VALUE_MENU, SetValueScreen::new, "/screens/aci_set_value.json");
+
+        InitScreens.register(event,
+                ACIMenus.CONTAINER_ACCESS_MENU,
+                ContainerAccessScreen::new,
+                "/screens/terminals/aci_container_access.json");
+
+        InitScreens.register(event,
+                ACIMenus.CONTAINER_INTERFACE_MENU,
+                ContainerInterfaceScreen::new,
+                "/screens/aci_container_interface.json");
     }
 }

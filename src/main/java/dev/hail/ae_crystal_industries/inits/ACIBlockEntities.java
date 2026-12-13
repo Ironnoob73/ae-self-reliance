@@ -4,6 +4,10 @@ import appeng.block.AEBaseEntityBlock;
 import appeng.blockentity.AEBaseBlockEntity;
 import dev.hail.ae_crystal_industries.AeCrystalIndustriesMod;
 import dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber.BlastingSimulationChamberBlockEntity;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerAccessUnitBlockEntity;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerBlockEntity;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerInterfaceBlockEntity;
+import dev.hail.ae_crystal_industries.blocks.container.ContainerStorageUnitBlockEntity;
 import dev.hail.ae_crystal_industries.blocks.energy_interface.EnergyInterfaceBlockEntity;
 import dev.hail.ae_crystal_industries.blocks.sunlight_resonance_generator.SunlightResonanceGeneratorBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -41,6 +45,34 @@ public final class ACIBlockEntities {
             EnergyInterfaceBlockEntity.class,
             EnergyInterfaceBlockEntity::new,
             ACIBlocks.ENERGY_INTERFACE);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ContainerBlockEntity>> CONTAINER_UNIT = create(
+            "container_unit_entity",
+            ContainerBlockEntity.class,
+            ContainerBlockEntity::new,
+            ACIBlocks.CONTAINER_UNIT);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ContainerStorageUnitBlockEntity>> CONTAINER_STORAGE = create(
+            "container_storage_entity",
+            ContainerStorageUnitBlockEntity.class,
+            ContainerStorageUnitBlockEntity::new,
+            ACIBlocks.CONTAINER_STORAGE_1K,
+            ACIBlocks.CONTAINER_STORAGE_4K,
+            ACIBlocks.CONTAINER_STORAGE_16K,
+            ACIBlocks.CONTAINER_STORAGE_64K,
+            ACIBlocks.CONTAINER_STORAGE_256K);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ContainerAccessUnitBlockEntity>> CONTAINER_ACCESS = create(
+            "container_access_entity",
+            ContainerAccessUnitBlockEntity.class,
+            ContainerAccessUnitBlockEntity::new,
+            ACIBlocks.CONTAINER_ACCESS);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ContainerInterfaceBlockEntity>> CONTAINER_INTERFACE = create(
+            "container_interface_entity",
+            ContainerInterfaceBlockEntity.class,
+            ContainerInterfaceBlockEntity::new,
+            ACIBlocks.CONTAINER_INTERFACE);
 
     private ACIBlockEntities() {
     }

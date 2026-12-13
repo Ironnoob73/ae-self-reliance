@@ -21,6 +21,11 @@ public class ACIUpgrades {
             Upgrades.add(AEItems.REDSTONE_CARD, ACIBlocks.ENERGY_INTERFACE.get(), 1);
             Upgrades.add(AEItems.ENERGY_CARD, ACIItems.ENERGY_INTERFACE_PART.get(), 3);
             Upgrades.add(AEItems.REDSTONE_CARD, ACIItems.ENERGY_INTERFACE_PART.get(), 1);
+
+            // Container interface: storage-bus-style capacity expansion and filter modifiers.
+            Upgrades.add(AEItems.CAPACITY_CARD, ACIBlocks.CONTAINER_INTERFACE.get(), 5);
+            Upgrades.add(AEItems.INVERTER_CARD, ACIBlocks.CONTAINER_INTERFACE.get(), 1);
+            Upgrades.add(AEItems.VOID_CARD, ACIBlocks.CONTAINER_INTERFACE.get(), 1);
         });
     }
 }

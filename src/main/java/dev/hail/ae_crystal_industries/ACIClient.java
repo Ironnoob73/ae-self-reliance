@@ -1,5 +1,6 @@
 package dev.hail.ae_crystal_industries;
 
+import dev.hail.ae_crystal_industries.client.container.ContainerCubeModels;
 import dev.hail.ae_crystal_industries.inits.ACIScreens;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -13,6 +14,8 @@ public class ACIClient extends AeCrystalIndustriesMod {
     public ACIClient(IEventBus eventBus, ModContainer container) {
         super(eventBus, container);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+
+        ContainerCubeModels.init();
 
         eventBus.addListener(ACIScreens::initScreens);
     }

@@ -30,6 +30,14 @@ public final class ACICreativeTab {
                         output.accept(ACIBlocks.SUNLIGHT_RESONANCE_GENERATOR.get());
                         output.accept(ACIBlocks.ENERGY_INTERFACE.get());
                         output.accept(ACIItems.ENERGY_INTERFACE_PART.get());
+                        output.accept(ACIBlocks.CONTAINER_UNIT.get());
+                        output.accept(ACIBlocks.CONTAINER_STORAGE_1K.get());
+                        output.accept(ACIBlocks.CONTAINER_STORAGE_4K.get());
+                        output.accept(ACIBlocks.CONTAINER_STORAGE_16K.get());
+                        output.accept(ACIBlocks.CONTAINER_STORAGE_64K.get());
+                        output.accept(ACIBlocks.CONTAINER_STORAGE_256K.get());
+                        output.accept(ACIBlocks.CONTAINER_ACCESS.get());
+                        output.accept(ACIBlocks.CONTAINER_INTERFACE.get());
                     })
                     .build());
 

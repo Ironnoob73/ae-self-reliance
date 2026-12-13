@@ -32,6 +32,16 @@ public final class ACICapabilities {
                 ACIBlockEntities.ENERGY_INTERFACE.get(),
                 (blockEntity, side) -> blockEntity);
 
+        // Only the container interface is allowed to connect to an ME network.
+        event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,
+                ACIBlockEntities.CONTAINER_INTERFACE.get(),
+                (blockEntity, side) -> blockEntity);
+
+        // The container interface exposes its filtered storage to hoppers and item pipes on every side.
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+                ACIBlockEntities.CONTAINER_INTERFACE.get(),
+                (blockEntity, side) -> blockEntity.getItemHandler(side));
+
         // The Energy Interface exposes its FE buffer on every side.
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,
                 ACIBlockEntities.ENERGY_INTERFACE.get(),

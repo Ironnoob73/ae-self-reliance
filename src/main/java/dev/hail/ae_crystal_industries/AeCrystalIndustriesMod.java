@@ -3,6 +3,7 @@ package dev.hail.ae_crystal_industries;
 import com.mojang.logging.LogUtils;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEItems;
+import dev.hail.ae_crystal_industries.datagen.ACIDataGenerators;
 import dev.hail.ae_crystal_industries.inits.*;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -45,6 +46,7 @@ public class AeCrystalIndustriesMod {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(ACIDataMaps::register);
+        modEventBus.addListener(ACIDataGenerators::gatherData);
 
         // Register AE2 capabilities for this mod's block entities / parts (grid node host, FE output, ...).
         modEventBus.addListener(ACICapabilities::register);

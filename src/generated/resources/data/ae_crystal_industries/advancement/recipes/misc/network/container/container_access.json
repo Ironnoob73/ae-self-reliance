@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_container_unit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae_crystal_industries:container_unit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae_crystal_industries:network/container/container_access"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_container_unit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae_crystal_industries:network/container/container_access"
+    ]
+  }
+}
