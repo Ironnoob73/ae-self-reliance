@@ -2,6 +2,7 @@ package dev.hail.ae_crystal_industries.inits;
 
 import appeng.api.parts.PartModels;
 import appeng.items.materials.MaterialItem;
+import appeng.items.materials.UpgradeCardItem;
 import appeng.items.parts.PartItem;
 import appeng.items.parts.PartModelsHelper;
 import dev.hail.ae_crystal_industries.AeCrystalIndustriesMod;
@@ -41,6 +42,9 @@ public final class ACIItems {
     public static final DeferredItem<MaterialItem> INDUSTRY_PROCESSOR = simpleMaterialItem("industry_processor");
 
     public static final DeferredItem<MaterialItem> INGREDIENT_CARD = simpleMaterialItem("ingredient_card");
+
+    public static final DeferredItem<UpgradeCardItem> WATER_INGREDIENT_CARD = ITEMS.register("water_ingredient_card",
+            () ->  new UpgradeCardItem(new Item.Properties()));
 
     public static final DeferredItem<MaterialItem> PHYSICAL_CELL_COMPONENT_1K = simpleMaterialItem("physical_cell_component_1k");
 

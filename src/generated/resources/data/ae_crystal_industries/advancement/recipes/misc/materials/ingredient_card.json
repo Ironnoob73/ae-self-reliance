@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_integrated_processor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae_crystal_industries:integrated_processor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae_crystal_industries:materials/ingredient_card"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_integrated_processor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae_crystal_industries:materials/ingredient_card"
+    ]
+  }
+}

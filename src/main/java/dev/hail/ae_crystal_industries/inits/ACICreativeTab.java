@@ -26,6 +26,7 @@ public final class ACICreativeTab {
                         output.accept(ACIItems.INTEGRATED_PROCESSOR.get());
                         output.accept(ACIItems.INDUSTRY_PROCESSOR.get());
                         output.accept(ACIItems.INGREDIENT_CARD.get());
+                        output.accept(ACIItems.WATER_INGREDIENT_CARD.get());
                         output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_1K.get());
                         output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_4K.get());
                         output.accept(ACIItems.PHYSICAL_CELL_COMPONENT_16K.get());

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "tag": "c:chests"
+      },
+      {
+        "tag": "c:barrels"
+      }
+    ],
+    {
+      "item": "ae_crystal_industries:integrated_processor"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "ae_crystal_industries:physical_cell_component_1k"
+  }
+}

@@ -23,6 +23,7 @@ public class ACIItemModelProvider extends ItemModelProvider {
         basicItem(ACIItems.INTEGRATED_PROCESSOR.get());
         basicItem(ACIItems.INDUSTRY_PROCESSOR.get());
         basicItem(ACIItems.INGREDIENT_CARD.get());
+        basicItem(ACIItems.WATER_INGREDIENT_CARD.get());
         basicItem(ACIItems.PHYSICAL_CELL_COMPONENT_1K.get());
         basicItem(ACIItems.PHYSICAL_CELL_COMPONENT_4K.get());
         basicItem(ACIItems.PHYSICAL_CELL_COMPONENT_16K.get());

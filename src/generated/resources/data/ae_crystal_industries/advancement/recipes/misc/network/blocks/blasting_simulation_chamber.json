@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_industry_processor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae_crystal_industries:industry_processor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae_crystal_industries:network/blocks/blasting_simulation_chamber"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_industry_processor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae_crystal_industries:network/blocks/blasting_simulation_chamber"
+    ]
+  }
+}

@@ -10,10 +10,10 @@
     },
     "c": [
       {
-        "tag": "c:chests/wooden"
+        "tag": "c:chests"
       },
       {
-        "tag": "c:barrels/wooden"
+        "tag": "c:barrels"
       }
     ],
     "d": {

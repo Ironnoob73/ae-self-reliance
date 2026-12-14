@@ -1,5 +1,6 @@
 package dev.hail.ae_crystal_industries.datagen;
 
+import appeng.datagen.providers.tags.BlockTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -34,5 +35,9 @@ public final class ACIDataGenerators {
                 new LootTableProvider(output, Set.of(), List.of(
                         new LootTableProvider.SubProviderEntry(ACIBlockLoot::new, LootContextParamSets.BLOCK)),
                         registries));
+        var blockTagsProvider = generator.addProvider(event.includeServer(),
+                new ACIBlockTagsProvider(output, registries, existingFileHelper));
+        generator.addProvider(event.includeServer(),
+                new ACIItemTagsProvider(output, registries, blockTagsProvider.contentsGetter()));
     }
 }

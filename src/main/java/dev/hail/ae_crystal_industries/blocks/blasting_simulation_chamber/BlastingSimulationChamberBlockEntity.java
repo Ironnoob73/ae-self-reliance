@@ -3,6 +3,8 @@ package dev.hail.ae_crystal_industries.blocks.blasting_simulation_chamber;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.hail.ae_crystal_industries.inits.ACIItems;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,7 +40,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -57,8 +58,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * TNT and AE2's Tiny TNT) are consumed from the input slots to refill the cache; how many charges an
  * item adds is defined by the {@code ae_crystal_industries:blasting_fuel} data map, so data packs can
  * add or change fuel items. Non-explosion (fluid) recipes are enabled by inserting the matching fluid
- * bucket (currently water for AE2's built-in recipes) or a fuzzy card into the upgrade slots. Those
- * recipes neither consume gunpowder nor destroy the remaining input items.
+ * ingredient card. Those recipes neither consume gunpowder nor destroy the remaining input items.
  */
 public class BlastingSimulationChamberBlockEntity extends AENetworkedPoweredBlockEntity
         implements IGridTickable, IUpgradeableObject {
@@ -532,10 +532,7 @@ public class BlastingSimulationChamberBlockEntity extends AENetworkedPoweredBloc
         }
 
         for (ItemStack upgrade : this.upgrades) {
-            if (AEItems.FUZZY_CARD.is(upgrade)) {
-                return true;
-            }
-            if (upgrade.getItem() instanceof BucketItem bucket && circumstance.isFluid(bucket.content)) {
+            if (upgrade.getItem() == ACIItems.WATER_INGREDIENT_CARD.asItem() && circumstance.isFluid(Fluids.WATER)) {
                 return true;
             }
         }

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae_crystal_industries:ingredient_card"
+    },
+    {
+      "tag": "c:buckets/water"
+    },
+    {
+      "tag": "c:buckets/water"
+    },
+    {
+      "item": "ae2:spatial_cell_component_2"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae_crystal_industries:water_ingredient_card"
+  }
+}

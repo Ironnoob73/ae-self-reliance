@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_intact_budding_quartz": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae_crystal_industries:intact_budding_quartz"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae_crystal_industries:deco/certus_quartz_block_from_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_intact_budding_quartz"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae_crystal_industries:deco/certus_quartz_block_from_stonecutting"
+    ]
+  }
+}

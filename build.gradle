@@ -44,6 +44,9 @@ neoForge {
             client()
 
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+
+            systemProperty 'guideme.ae2.guide.sources', file('src/main/resources/assets/ae_crystal_industries/ae2guide').absolutePath
+            systemProperty "guideme.ae2.guide.sourcesNamespace", project.mod_id
         }
 
         server {

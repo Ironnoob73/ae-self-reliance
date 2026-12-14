@@ -1,0 +1,11 @@
+{
+    DataVersion: 3955,
+    size: [1, 1, 1],
+    data: [
+        {pos: [0, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: 0}, id: "ae2:fluix_glass_cable", visual: {connections: [], missingChannel: 0b, powered: 0b}}, hasRedstone: 1, id: "ae2:cable_bus", up: {capacity: 1000000L, gn: {p: 0}, id: "ae_crystal_industries:energy_interface_part", output_rate: 1000L, priority: 0, redstone_controlled: "IGNORE", stored_energy: 0L, visual: {missingChannel: 0b, powered: 0b}}, visual: {}}}
+    ],
+    entities: [],
+    palette: [
+        "ae2:cable_bus{light_level:0,waterlogged:false}"
+    ]
+}

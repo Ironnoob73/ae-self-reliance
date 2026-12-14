@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:nuggets/gold"
+    },
+    "b": {
+      "item": "ae_crystal_industries:integrated_processor"
+    },
+    "c": {
+      "item": "ae_crystal_industries:physical_cell_component_64k"
+    },
+    "d": [
+      {
+        "tag": "c:chests"
+      },
+      {
+        "tag": "c:barrels"
+      }
+    ]
+  },
+  "pattern": [
+    "aba",
+    "cdc",
+    "aca"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae_crystal_industries:physical_cell_component_256k"
+  }
+}

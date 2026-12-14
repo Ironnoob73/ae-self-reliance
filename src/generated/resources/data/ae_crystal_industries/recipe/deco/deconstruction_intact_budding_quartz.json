@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "ae_crystal_industries:intact_budding_quartz"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:certus_quartz_crystal"
+  }
+}

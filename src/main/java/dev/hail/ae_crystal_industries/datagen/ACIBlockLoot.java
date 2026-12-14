@@ -19,6 +19,10 @@ public class ACIBlockLoot extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        dropSelf(ACIBlocks.INTACT_BUDDING_QUARTZ.get());
+        dropSelf(ACIBlocks.SUNLIGHT_RESONANCE_GENERATOR.get());
+        dropSelf(ACIBlocks.ENERGY_INTERFACE.get());
+        dropSelf(ACIBlocks.BLASTING_SIMULATION_CHAMBER.get());
         dropSelf(ACIBlocks.CONTAINER_UNIT.get());
         dropSelf(ACIBlocks.CONTAINER_STORAGE_1K.get());
         dropSelf(ACIBlocks.CONTAINER_STORAGE_4K.get());
@@ -32,6 +36,10 @@ public class ACIBlockLoot extends BlockLootSubProvider {
     @Override
     protected @NotNull Iterable<Block> getKnownBlocks() {
         return List.of(
+                ACIBlocks.INTACT_BUDDING_QUARTZ.get(),
+                ACIBlocks.SUNLIGHT_RESONANCE_GENERATOR.get(),
+                ACIBlocks.ENERGY_INTERFACE.get(),
+                ACIBlocks.BLASTING_SIMULATION_CHAMBER.get(),
                 ACIBlocks.CONTAINER_UNIT.get(),
                 ACIBlocks.CONTAINER_STORAGE_1K.get(),
                 ACIBlocks.CONTAINER_STORAGE_4K.get(),
